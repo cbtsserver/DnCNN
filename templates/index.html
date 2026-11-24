@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Image Denoising</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Intelligent Image Denoising</h1>
+    <p>Classical filters + DnCNN, compared side by side</p>
+  </header>
+
+  <main class="container">
+
+    <section class="upload-card" id="upload-card">
+      <form id="upload-form">
+        <label for="file-input" class="drop-zone" id="drop-zone">
+          <span id="drop-zone-text">Click to choose an image, or drag &amp; drop it here</span>
+          <img id="preview-img" class="preview-img hidden" alt="Preview" />
+        </label>
+        <input type="file" id="file-input" name="image" accept=".png,.jpg,.jpeg,.bmp" hidden />
+
+        <button type="submit" id="submit-btn" disabled>Denoise Image</button>
+      </form>
+      <p id="error-msg" class="error-msg hidden"></p>
+    </section>
+
+    <section id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Running filters &amp; DnCNN&hellip; this can take a few seconds.</p>
+    </section>
+
+    <section id="results" class="results hidden">
+
+      <div class="original-block">
+        <h2>Original (Noisy) Image</h2>
+        <img id="original-img" alt="Original noisy image" />
+      </div>
+
+      <div id="recommendation" class="recommendation hidden">
+        <h2>Recommended Method</h2>
+        <p id="recommendation-name" class="rec-name"></p>
+        <ul id="recommendation-reasons"></ul>
+        <p class="rec-disclaimer">
+          Estimated best result — no clean reference image was available for objective scoring.
+        </p>
+      </div>
+
+      <h2>All Denoised Results</h2>
+      <div id="results-grid" class="results-grid"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>B.Tech Project — Intelligent Image Denoising Using Classical Filters and Deep Residual Learning</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
