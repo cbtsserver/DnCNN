@@ -106,5 +106,3 @@ Image-Denoising-Project/
 - [ ] Step 8: tune recommendation weights on your actual images
 - [ ] Step 13–15: test on your dataset, collect screenshots/graphs, write report
 
-If anything throws an error when you run it, paste the exact error here and
-I'll fix the code.
